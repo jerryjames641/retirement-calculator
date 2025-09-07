@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Retirement Savings Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Retirement Savings Calculator</h2>
+
+    <label>Annual Income (t₁):</label>
+    <input type="number" id="income" placeholder="Enter annual income" />
+
+    <label>Number of Years (n):</label>
+    <input type="number" id="years" placeholder="Enter number of years" />
+
+    <button onclick="calculateSum()">Calculate Sum</button>
+
+    <h3>Result:</h3>
+    <div id="result">Enter values and click Calculate</div>
+
+    <script>
+        function calculateSum() {
+            const t1 = parseFloat(document.getElementById('income').value);
+            const n = parseInt(document.getElementById('years').value);
+            const r = 1.1;
+
+            if (isNaN(t1) || isNaN(n) || t1 <= 0 || n <= 0) {
+                document.getElementById('result').innerText = "Please enter valid positive numbers.";
+                return;
+            }
+
+            const rPowerN = Math.pow(r, n);
+            const sum = t1 * (1 - rPowerN) / (1 - r);
+
+            document.getElementById('result').innerText = "Total Sum: ₹" + sum.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
